@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ScopeClause Lab</title>
+    <meta
+      name="description"
+      content="ScopeClause Lab turns a rough service brief into three quote paths, scope boundaries, change-order rules, and a client-ready summary."
+    />
+    <meta property="og:title" content="ScopeClause Lab" />
+    <meta
+      property="og:description"
+      content="Quote faster with clearer scope boundaries, safer change rules, and a cleaner client follow-up."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <header class="hero">
+        <section class="hero-main">
+          <p class="eyebrow">Scope and change-order builder</p>
+          <h1>ScopeClause Lab</h1>
+          <p class="lead">
+            Turn a vague client request into three quote paths, tighter scope
+            language, and a forwardable summary without rewriting change rules
+            every time.
+          </p>
+        </section>
+        <aside class="hero-side">
+          <p class="eyebrow">Useful for</p>
+          <ul>
+            <li>Freelancers protecting scope before build work starts</li>
+            <li>Studios packaging tighter commercial boundaries</li>
+            <li>Operators closing faster with cleaner change rules</li>
+          </ul>
+        </aside>
+      </header>
+
+      <main class="grid">
+        <section class="panel">
+          <div class="panel-head">
+            <h2>Scope Inputs</h2>
+            <p>Shape effort, urgency, decision friction, support burden, and visible value layers into a stronger quote path.</p>
+          </div>
+
+          <div class="form-grid">
+            <label class="field">
+              <span>Service lane</span>
+              <select id="serviceLane">
+                <option value="offer rebuild">Offer rebuild</option>
+                <option value="launch sprint">Launch sprint</option>
+                <option value="automation build">Automation build</option>
+                <option value="conversion cleanup">Conversion cleanup</option>
+                <option value="analytics setup">Analytics setup</option>
+                <option value="retainer kickoff">Retainer kickoff</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>Commercial mode</span>
+              <select id="commercialMode">
+                <option value="project">Project</option>
+                <option value="sprint" selected>Sprint</option>
+                <option value="hybrid">Hybrid</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>Base rate (USD)</span>
+              <input id="baseRate" type="number" min="25" max="1500" step="5" value="145" />
+            </label>
+
+            <label class="field">
+              <span>Planned hours</span>
+              <input id="hours" type="number" min="4" max="320" step="1" value="22" />
+            </label>
+
+            <label class="field">
+              <span>Urgency</span>
+              <select id="urgency">
+                <option value="normal">Normal</option>
+                <option value="tight">Tight</option>
+                <option value="rush">Rush</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>Trust score</span>
+              <input id="trustScore" type="range" min="1" max="5" step="1" value="3" />
+              <strong id="trustValue">3 / 5</strong>
+            </label>
+
+            <label class="field">
+              <span>Decision friction</span>
+              <select id="decisionFriction">
+                <option value="low">Low</option>
+                <option value="medium" selected>Medium</option>
+                <option value="high">High</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>Support window</span>
+              <select id="supportWindow">
+                <option value="none">No support</option>
+                <option value="short" selected>7-day support</option>
+                <option value="medium">14-day support</option>
+                <option value="long">30-day support</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>Revision rounds</span>
+              <select id="revisions">
+                <option value="1">1 round</option>
+                <option value="2" selected>2 rounds</option>
+                <option value="3">3 rounds</option>
+                <option value="4">4 rounds</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>Buyer posture</span>
+              <select id="buyerPosture">
+                <option value="budget">Budget-sensitive</option>
+                <option value="balanced" selected>Balanced</option>
+                <option value="premium">Premium-ready</option>
+              </select>
+            </label>
+
+            <label class="field field-wide">
+              <span>Main outcome</span>
+              <textarea id="outcome" rows="4">Give the client a cleaner path to execution and a faster decision without letting the work drift into unpriced extras.</textarea>
+            </label>
+
+            <label class="field field-wide">
+              <span>Core deliverables</span>
+              <textarea id="deliverables" rows="4">Discovery review, strategic framing, implementation work, QA pass, handoff summary</textarea>
+            </label>
+          </div>
+
+          <fieldset class="stack">
+            <legend>Visible value layers</legend>
+            <label><input type="checkbox" value="priority support" checked /> Priority support</label>
+            <label><input type="checkbox" value="analytics review" checked /> Analytics review</label>
+            <label><input type="checkbox" value="team training" /> Team training</label>
+            <label><input type="checkbox" value="launch checklist" checked /> Launch checklist</label>
+            <label><input type="checkbox" value="post-launch tuning" /> Post-launch tuning</label>
+            <label><input type="checkbox" value="fast-lane delivery" /> Fast-lane delivery</label>
+          </fieldset>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <h2>Scope Output</h2>
+            <p>Keep the cheapest path narrow, anchor with the middle option, and make extra access expensive on purpose.</p>
+          </div>
+
+          <div class="tier-grid">
+            <article class="tier">
+              <p class="tier-label">Lean</p>
+              <strong id="leanPrice">$0</strong>
+              <span id="leanMeta"></span>
+            </article>
+            <article class="tier tier-featured">
+              <p class="tier-label">Anchor</p>
+              <strong id="anchorPrice">$0</strong>
+              <span id="anchorMeta"></span>
+            </article>
+            <article class="tier">
+              <p class="tier-label">Clause Plus</p>
+              <strong id="plusPrice">$0</strong>
+              <span id="plusMeta"></span>
+            </article>
+          </div>
+
+          <div class="card-grid">
+            <article class="card">
+              <h3>Scope Posture</h3>
+              <p id="scopePosture"></p>
+            </article>
+            <article class="card">
+              <h3>Payment Plan</h3>
+              <p id="paymentPlan"></p>
+            </article>
+            <article class="card">
+              <h3>Change Rule</h3>
+              <p id="changeRule"></p>
+            </article>
+            <article class="card">
+              <h3>Risk Note</h3>
+              <p id="riskNote"></p>
+            </article>
+            <article class="card card-large">
+              <div class="card-head">
+                <h3>Client-Ready Summary</h3>
+                <button id="copySummary" type="button">Copy</button>
+              </div>
+              <textarea id="clientSummary" rows="10" readonly></textarea>
+            </article>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <div>
+          <p class="eyebrow">Crypto payment address</p>
+          <code id="walletAddress">0xB3e9568A9cbB624403743340358c85CCce130893</code>
+        </div>
+        <button id="copyWallet" type="button">Copy Wallet</button>
+      </footer>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
